@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asesmen Sumatif Matematika - Perkalian Pecahan Kelas 6</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 280px;
+            max-height: 350px;
+        }
+        @media print {
+            .no-print { display: none !important; }
+            .print-only { display: block !important; }
+            body { background: white !important; color: black !important; font-size: 11pt; margin: 0; padding: 0; }
+            .tab-content { display: none !important; }
+            .tab-content.print-active { display: block !important; }
+            .card-box { border: 1px solid #cbd5e1 !important; box-shadow: none !important; padding: 1.25rem !important; margin-bottom: 1.25rem !important; page-break-inside: avoid; }
+            .q-item { page-break-inside: avoid; margin-bottom: 1rem; }
+            input[type="text"], input[type="number"] { border: none !important; border-bottom: 1px dashed #475569 !important; border-radius: 0 !important; background: transparent !important; }
+            textarea { border: 1px solid #94a3b8 !important; border-radius: 6px !important; background: transparent !important; min-height: 90px; }
+            .feedback { display: none !important; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <header class="bg-gradient-to-r from-blue-700 via-blue-800 to-indigo-900 text-white shadow-lg no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 bg-blue-600/50 text-blue-100 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider mb-2 border border-blue-400/30">
+                        <span>Kurikulum Merdeka</span> • <span>Kelas VI SD</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Asesmen Sumatif: Perkalian Pecahan</h1>
+                    <p class="text-blue-200 text-sm mt-1">Aplikasi Lembar Kerja Interaktif, Analisis Pemetaan, & Visualisasi Matematika</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="printTab('quiz')" class="bg-emerald-500 hover:bg-emerald-600 text-white font-medium text-sm px-4 py-2.5 rounded-xl shadow-md transition flex items-center gap-2 cursor-pointer">
+                        <span>🖨️</span> Cetak Lembar Soal
+                    </button>
+                    <button onclick="printTab('keys')" class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-sm px-4 py-2.5 rounded-xl shadow-md transition flex items-center gap-2 cursor-pointer">
+                        <span>📄</span> Cetak Kunci Jawaban
+                    </button>
+                    <button onclick="switchTab('quiz')" class="bg-amber-500 hover:bg-amber-600 text-white font-medium text-sm px-4 py-2.5 rounded-xl shadow-md transition flex items-center gap-2 cursor-pointer">
+                        <span>✏️</span> Kerjakan Interaktif
+                    </button>
+                </div>
+            </div>
+
+            <nav class="flex space-x-2 mt-6 border-t border-blue-600/50 pt-4 overflow-x-auto">
+                <button onclick="switchTab('dashboard')" id="nav-dashboard" class="tab-btn bg-white/20 text-white font-medium text-sm px-4 py-2 rounded-lg transition whitespace-nowrap cursor-pointer">
+                    📊 Dasbor Analisis & Struktur
+                </button>
+                <button onclick="switchTab('quiz')" id="nav-quiz" class="tab-btn text-blue-100 hover:bg-white/10 font-medium text-sm px-4 py-2 rounded-lg transition whitespace-nowrap cursor-pointer">
+                    📝 Lembar Soal Siswa
+                </button>
+                <button onclick="switchTab('visualizer')" id="nav-visualizer" class="tab-btn text-blue-100 hover:bg-white/10 font-medium text-sm px-4 py-2 rounded-lg transition whitespace-nowrap cursor-pointer">
+                    📐 Alat Peraga Visual
+                </button>
+                <button onclick="switchTab('keys')" id="nav-keys" class="tab-btn text-blue-100 hover:bg-white/10 font-medium text-sm px-4 py-2 rounded-lg transition whitespace-nowrap cursor-pointer">
+                    🔑 Kunci Jawaban & Rubrik
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="print-only hidden p-6">
+        <div class="text-center border-b-2 border-slate-900 pb-4 mb-6">
+            <h1 class="text-2xl font-bold uppercase tracking-wide text-slate-900">LEMBAR ASESMEN SUMATIF MATEMATIKA</h1>
+            <p class="text-md font-semibold text-slate-700 mt-1">Materi: Perkalian Pecahan (Kelas VI SD)</p>
+        </div>
+        <div class="grid grid-cols-2 gap-4 text-sm mb-6 border border-slate-300 p-4 rounded-lg bg-slate-50">
+            <div>
+                <p><strong>Nama Lengkap:</strong> .......................................................</p>
+                <p class="mt-2"><strong>Kelas / No. Absen:</strong> VI (Enam) / .....</p>
+            </div>
+            <div>
+                <p><strong>Tanggal:</strong> .......................................................</p>
+                <p class="mt-2"><strong>Nilai Akhir:</strong> .......................................................</p>
+            </div>
+        </div>
+    </div>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full">
+
+        <div id="tab-dashboard" class="tab-content block space-y-8">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                <h2 class="text-xl font-bold text-slate-800 mb-2">Ringkasan Parameter Asesmen</h2>
+                <p class="text-slate-600 text-sm mb-6">Penilaian sumatif ini dirancang untuk mengukur pemahaman konsep perkalian pecahan, mulai dari perkalian bilangan bulat dengan pecahan, perkalian antar pecahan biasa/campuran, hingga pemecahan masalah soal cerita.</p>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="bg-blue-50 border border-blue-100 p-4 rounded-xl">
+                        <div class="text-blue-600 text-xs font-semibold uppercase tracking-wider">Total Soal</div>
+                        <div class="text-3xl font-extrabold text-blue-900 mt-1">10 Soal</div>
+                        <div class="text-xs text-blue-700 mt-1">5 PG, 3 Isian, 2 Uraian</div>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-100 p-4 rounded-xl">
+                        <div class="text-emerald-600 text-xs font-semibold uppercase tracking-wider">Skor Maksimal</div>
+                        <div class="text-3xl font-extrabold text-emerald-900 mt-1">17 Poin</div>
+                        <div class="text-xs text-emerald-700 mt-1">Skor Diubah ke Skala 100</div>
+                    </div>
+                    <div class="bg-amber-50 border border-amber-100 p-4 rounded-xl">
+                        <div class="text-amber-600 text-xs font-semibold uppercase tracking-wider">Alokasi Waktu</div>
+                        <div class="text-3xl font-extrabold text-amber-900 mt-1">45 Menit</div>
+                        <div class="text-xs text-amber-700 mt-1">Penyelesaian Terbimbing</div>
+                    </div>
+                    <div class="bg-indigo-50 border border-indigo-100 p-4 rounded-xl">
+                        <div class="text-indigo-600 text-xs font-semibold uppercase tracking-wider">Target KKTP</div>
+                        <div class="text-3xl font-extrabold text-indigo-900 mt-1">75 %</div>
+                        <div class="text-xs text-indigo-700 mt-1">Kriteria Ketuntasan Minimal</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-800 mb-1">Distribusi Bentuk Soal</h3>
+                        <p class="text-xs text-slate-500 mb-4">Komposisi tipe pertanyaan dalam lembar asesmen</p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="chartTypeDist"></canvas>
+                    </div>
+                    <p class="text-xs text-slate-600 mt-4 bg-slate-50 p-2.5 rounded-lg border border-slate-100">
+                        Kombinasi Pilihan Ganda (50%), Isian Singkat (30%), dan Soal Cerita Uraian (20%) memberikan pengukuran holistik.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-800 mb-1">Bobot Penilaian (Poin)</h3>
+                        <p class="text-xs text-slate-500 mb-4">Alokasi skor maksimal untuk tiap bagian ujian</p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="chartScoreWeight"></canvas>
+                    </div>
+                    <p class="text-xs text-slate-600 mt-4 bg-slate-50 p-2.5 rounded-lg border border-slate-100">
+                        Bagian Uraian memberikan kontribusi skor tinggi (6 poin) untuk menilai penalaran dan langkah prosedural siswa.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-800 mb-1">Cakupan Domain Materil</h3>
+                        <p class="text-xs text-slate-500 mb-4">Sebaran topik spesifik perkalian pecahan</p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="chartDomainSkill"></canvas>
+                    </div>
+                    <p class="text-xs text-slate-600 mt-4 bg-slate-50 p-2.5 rounded-lg border border-slate-100">
+                        Menyelaraskan soal kontekstual (aplikasi kehidupan) dengan kemampuan dasar manipulasi bentuk pecahan.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-quiz" class="tab-content hidden space-y-8">
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 no-print">
+                <div class="flex items-center gap-3">
+                    <span class="text-2xl">💡</span>
+                    <div>
+                        <h4 class="font-bold text-amber-900 text-sm">Mode Interaktif Siswa</h4>
+                        <p class="text-xs text-amber-700">Pilihlah jawaban dan isi kolom yang tersedia. Klik 'Cek Hasil & Skor' untuk melihat koreksi otomatis!</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+                    <button onclick="calculateScore()" class="bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs px-4 py-2 rounded-lg transition cursor-pointer">
+                        Cek Hasil & Skor
+                    </button>
+                    <button onclick="resetQuiz()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-medium text-xs px-3 py-2 rounded-lg transition cursor-pointer">
+                        Reset
+                    </button>
+                </div>
+            </div>
+
+            <div id="score-banner" class="hidden bg-emerald-600 text-white p-6 rounded-2xl shadow-md no-print">
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div>
+                        <h3 class="text-xl font-bold">Hasil Asesmen Anda</h3>
+                        <p class="text-emerald-100 text-sm mt-1" id="score-details">Skor Perolehan: 0 dari 17 poin</p>
+                    </div>
+                    <div class="text-center sm:text-right">
+                        <div class="text-4xl font-black" id="score-final">0</div>
+                        <div class="text-xs uppercase tracking-wider text-emerald-200 mt-1">Nilai Akhir (Skala 100)</div>
+                    </div>
+                </div>
+            </div>
+
+            <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 card-box">
+                <div class="border-b border-slate-200 pb-4 mb-6">
+                    <h2 class="text-lg font-bold text-slate-800">BAGIAN A: PILIHAN GANDA</h2>
+                    <p class="text-xs text-slate-500">Pilihlah satu jawaban yang paling tepat! (Skor per soal = 1)</p>
+                </div>
+
+                <div class="space-y-8">
+                    <div class="q-item border-b border-slate-100 pb-6" data-q="1">
+                        <p class="font-semibold text-slate-800 mb-3 text-base">1. Hasil dari 4 × <sup>2</sup>/<sub>5</sub> adalah ....</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
+                            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                                <input type="radio" name="q1" value="A" class="w-4 h-4 text-blue-600"> <span>A. <sup>6</sup>/<sub>5</sub></span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                                <input type="radio" name="q1" value="B" class="w-4 h-4 text-blue-600"> <span>B. 1 <sup>1</sup>/<sub>5</sub></span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                                <input type="radio" name="q1" value="C" class="w-4 h-4 text-blue-600"> <span>C. 1 <sup>2</sup>/<sub>5</sub></span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                                <input type="radio" name="q1" value="D" class="w-4 h-4 text-blue-600"> <span>D. 1 <sup>3</sup>/<sub>5</sub></span>
+                            </label>
+                        </div>
+                        <div class="feedback hidden mt-3 p-3 rounded-lg text-xs"></div>
+                    </div>
+
+                    <div class="q-item border-b border-slate-100 pb-6" data-q="2">
+                        <p class="font-semibold text-slate-800 mb-3 text-base">2. Bentuk paling sederhana dari hasil perkalian <sup>3</sup>/<sub>8</sub> × <sup>4</sup>/<sub>9</sub> adalah ....</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
+                            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                                <input type="radio" name="q2" value="A" class="w-4 h-4 text-blue-600"> <span>A. <sup>1</sup>/<sub>6</sub></span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                                <input type="radio" name="q2" value="B" class="w-4 h-4 text-blue-600"> <span>B. <sup>1</sup>/<sub>4</sub></span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                                <input type="radio" name="q2" value="C" class="w-4 h-4 text-blue-600"> <span>C. <sup>1</sup>/<sub>3</sub></span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                                <input type="radio" name="q2" value="D" class="w-4 h-4 text-blue-600"> <span>D. <sup>1</sup>/<sub>2</sub></span>
+                            </label>
+                        </div>
+                        <div class="feedback hidden mt-3 p-3 rounded-lg text-xs"></div>
+                    </div>
+
+                    <div class="q-item border-b border-slate-100 pb-6" data-q="3">
+                        <p class="font-semibold text-slate-800 mb-3 text-base">3. Hasil perkalian dari 2 <sup>1</sup>/<sub>4</sub> × <sup>2</sup>/<sub>3</sub> adalah ....</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
+                            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                                <input type="radio" name="q3" value="A" class="w-4 h-4 text-blue-600"> <span>A. 1 <sup>1</sup>/<sub>4</sub></span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                                <input type="radio" name="q3" value="B" class="w-4 h-4 text-blue-600"> <span>B. 1 <sup>1</sup>/<sub>2</sub></span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                                <input type="radio" name="q3" value="C" class="w-4 h-4 text-blue-600"> <span>C. 1 <sup>3</sup>/<sub>4</sub></span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                                <input type="radio" name="q3" value="D" class="w-4 h-4 text-blue-600"> <span>D. 2 <sup>1</sup>/<sub>2</sub></span>
+                            </label>
+                        </div>
+                        <div class="feedback hidden mt-3 p-3 rounded-lg text-xs"></div>
+                    </div>
+
+                    <div class="q-item border-b border-slate-100 pb-6" data-q="4">
+                        <p class="font-semibold text-slate-800 mb-3 text-base">4. Hasil dari operasi perkalian 1 <sup>1</sup>/<sub>2</sub> × 2 <sup>1</sup>/<sub>3</sub> adalah ....</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
+                            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                                <input type="radio" name="q4" value="A" class="w-4 h-4 text-blue-600"> <span>A. 2 <sup>1</sup>/<sub>2</sub></span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                                <input type="radio" name="q4" value="B" class="w-4 h-4 text-blue-600"> <span>B. 3 <sup>1</sup>/<sub>6</sub></span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                                <input type="radio" name="q4" value="C" class="w-4 h-4 text-blue-600"> <span>C. 3 <sup>1</sup>/<sub>2</sub></span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                                <input type="radio" name="q4" value="D" class="w-4 h-4 text-blue-600"> <span>D. 4</span>
+                            </label>
+                        </div>
+                        <div class="feedback hidden mt-3 p-3 rounded-lg text-xs"></div>
+                    </div>
+
+                    <div class="q-item pb-2" data-q="5">
+                        <p class="font-semibold text-slate-800 mb-3 text-base">5. Ibu membeli 3 botol minyak goreng. Setiap botol berisi 1 <sup>1</sup>/<sub>2</sub> liter. Total volume minyak goreng yang dibeli Ibu seluruhnya adalah .... liter.</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
+                            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                                <input type="radio" name="q5" value="A" class="w-4 h-4 text-blue-600"> <span>A. 3 <sup>1</sup>/<sub>2</sub></span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                                <input type="radio" name="q5" value="B" class="w-4 h-4 text-blue-600"> <span>B. 4</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                                <input type="radio" name="q5" value="C" class="w-4 h-4 text-blue-600"> <span>C. 4 <sup>1</sup>/<sub>2</sub></span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                                <input type="radio" name="q5" value="D" class="w-4 h-4 text-blue-600"> <span>D. 5</span>
+                            </label>
+                        </div>
+                        <div class="feedback hidden mt-3 p-3 rounded-lg text-xs"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 card-box">
+                <div class="border-b border-slate-200 pb-4 mb-6">
+                    <h2 class="text-lg font-bold text-slate-800">BAGIAN B: ISIAN SINGKAT</h2>
+                    <p class="text-xs text-slate-500">Isilah dengan jawaban yang tepat dan paling sederhana! (Skor per soal = 2)</p>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="q-item border-b border-slate-100 pb-4" data-q="6">
+                        <p class="font-semibold text-slate-800 mb-2 text-base">6. Hasil dari <sup>5</sup>/<sub>6</sub> × <sup>12</sup>/<sub>15</sub> adalah ....</p>
+                        <div class="flex items-center gap-3 max-w-xs">
+                            <input type="text" id="q6-ans" placeholder="Contoh: 2/3" class="w-full p-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+                        </div>
+                        <div class="feedback hidden mt-3 p-3 rounded-lg text-xs"></div>
+                    </div>
+
+                    <div class="q-item border-b border-slate-100 pb-4" data-q="7">
+                        <p class="font-semibold text-slate-800 mb-2 text-base">7. Siswa kelas VI SD Merdeka berjumlah 40 orang. Sebanyak <sup>2</sup>/<sub>5</sub> bagian dari seluruh siswa tersebut adalah siswa laki-laki. Banyaknya siswa laki-laki di kelas tersebut adalah .... orang.</p>
+                        <div class="flex items-center gap-3 max-w-xs">
+                            <input type="number" id="q7-ans" placeholder="Masukkan angka" class="w-full p-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+                        </div>
+                        <div class="feedback hidden mt-3 p-3 rounded-lg text-xs"></div>
+                    </div>
+
+                    <div class="q-item pb-2" data-q="8">
+                        <p class="font-semibold text-slate-800 mb-2 text-base">8. Hasil dari <sup>1</sup>/<sub>4</sub> × <sup>2</sup>/<sub>3</sub> × <sup>6</sup>/<sub>7</sub> adalah ....</p>
+                        <div class="flex items-center gap-3 max-w-xs">
+                            <input type="text" id="q8-ans" placeholder="Contoh: 1/7" class="w-full p-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+                        </div>
+                        <div class="feedback hidden mt-3 p-3 rounded-lg text-xs"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 card-box">
+                <div class="border-b border-slate-200 pb-4 mb-6">
+                    <h2 class="text-lg font-bold text-slate-800">BAGIAN C: SOAL URAIAN (CERITA)</h2>
+                    <p class="text-xs text-slate-500">Jawablah dengan menuliskan langkah pengerjaan yang lengkap! (Skor maksimal per soal = 3)</p>
+                </div>
+
+                <div class="space-y-8">
+                    <div class="q-item border-b border-slate-100 pb-6" data-q="9">
+                        <p class="font-semibold text-slate-800 mb-2 text-base">9. Pak Budi memiliki sebidang tanah pertanian seluas 2 <sup>1</sup>/<sub>2</sub> hektar. Sebanyak <sup>1</sup>/<sub>5</sub> bagian dari tanah tersebut ditanami sayur tomat, dan sisanya ditanami jagung. Berapa hektar luas tanah yang ditanami sayur tomat oleh Pak Budi?</p>
+                        <textarea id="q9-ans" rows="4" placeholder="Tuliskan Diketahui, Ditanya, dan Langkah Penyelesaian..." class="w-full p-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-500 outline-none"></textarea>
+                        <div class="feedback hidden mt-3 p-3 rounded-lg text-xs"></div>
+                    </div>
+
+                    <div class="q-item pb-2" data-q="10">
+                        <p class="font-semibold text-slate-800 mb-2 text-base">10. Siti sedang membuat kue bolu. Untuk membuat satu loyang kue bolu, Siti membutuhkan 1 <sup>3</sup>/<sub>4</sub> kg tepung terigu. Jika Siti mendapat pesanan untuk membuat 4 loyang kue bolu, berapa kilogram total tepung terigu yang harus disiapkan oleh Siti?</p>
+                        <textarea id="q10-ans" rows="4" placeholder="Tuliskan Diketahui, Ditanya, dan Langkah Penyelesaian..." class="w-full p-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-500 outline-none"></textarea>
+                        <div class="feedback hidden mt-3 p-3 rounded-lg text-xs"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="tab-visualizer" class="tab-content hidden space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                <h2 class="text-xl font-bold text-slate-800 mb-2">Alat Peraga Visual: Area Model Perkalian Pecahan</h2>
+                <p class="text-slate-600 text-sm mb-6">Pahami konsep dasar mengapa perkalian pecahan <sup>a</sup>/<sub>b</sub> × <sup>c</sup>/<sub>d</sub> sama dengan mengalikan pembilang dengan pembilang dan penyebut dengan penyebut melalui representasi visual kotak penyekat.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+                    <div class="space-y-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <h3 class="font-bold text-slate-800 text-sm">Pengaturan Pecahan</h3>
+                        
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Pecahan Pertama (Baris): <span id="v1-val" class="text-blue-600">2/3</span></label>
+                            <div class="flex gap-2">
+                                <input type="number" id="v-num1" value="2" min="1" max="6" class="w-1/2 p-2 rounded-lg border text-sm">
+                                <span class="self-center font-bold">/</span>
+                                <input type="number" id="v-den1" value="3" min="1" max="6" class="w-1/2 p-2 rounded-lg border text-sm">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Pecahan Kedua (Kolom): <span id="v2-val" class="text-emerald-600">3/4</span></label>
+                            <div class="flex gap-2">
+                                <input type="number" id="v-num2" value="3" min="1" max="6" class="w-1/2 p-2 rounded-lg border text-sm">
+                                <span class="self-center font-bold">/</span>
+                                <input type="number" id="v-den2" value="4" min="1" max="6" class="w-1/2 p-2 rounded-lg border text-sm">
+                            </div>
+                        </div>
+
+                        <button onclick="updateVisualizer()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs py-2.5 rounded-lg transition cursor-pointer">
+                            Render Visualisasi
+                        </button>
+                    </div>
+
+                    <div class="md:col-span-2 flex flex-col items-center justify-center p-4 bg-slate-100 rounded-xl">
+                        <canvas id="fracCanvas" width="320" height="320" class="bg-white rounded-lg shadow-sm"></canvas>
+                        <div id="visual-result" class="mt-4 text-center text-sm font-semibold text-slate-800">
+                            Kotak terarsir ganda: <span class="text-indigo-600 font-bold">6</span> dari <span class="text-slate-600 font-bold">12</span> bagian = <span class="text-emerald-600 font-bold">6/12</span> (disederhanakan menjadi <span class="text-blue-600 font-bold">1/2</span>)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-keys" class="tab-content hidden space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 card-box">
+                <div class="flex justify-between items-center border-b border-slate-200 pb-4 mb-6">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-800">Kunci Jawaban & Pedoman Penskoran</h2>
+                        <p class="text-xs text-slate-500 mt-1">Panduan koreksi resmi untuk Guru / Pendidik</p>
+                    </div>
+                    <span class="bg-blue-100 text-blue-800 text-xs font-semibold px-3 py-1 rounded-full">Total Maksimal: 17 Poin</span>
+                </div>
+
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="font-bold text-blue-900 border-l-4 border-blue-600 pl-3 mb-3 text-sm">A. PILIHAN GANDA (Skor 1 per nomor)</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+                            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                                <span class="font-bold text-blue-600">1. D</span> — 4 × <sup>2</sup>/<sub>5</sub> = <sup>8</sup>/<sub>5</sub> = 1 <sup>3</sup>/<sub>5</sub>
+                            </div>
+                            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                                <span class="font-bold text-blue-600">2. A</span> — <sup>3</sup>/<sub>8</sub> × <sup>4</sup>/<sub>9</sub> = <sup>12</sup>/<sub>72</sub> = <sup>1</sup>/<sub>6</sub>
+                            </div>
+                            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                                <span class="font-bold text-blue-600">3. B</span> — <sup>9</sup>/<sub>4</sub> × <sup>2</sup>/<sub>3</sub> = <sup>18</sup>/<sub>12</sub> = 1 <sup>1</sup>/<sub>2</sub>
+                            </div>
+                            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                                <span class="font-bold text-blue-600">4. C</span> — <sup>3</sup>/<sub>2</sub> × <sup>7</sup>/<sub>3</sub> = <sup>21</sup>/<sub>6</sub> = 3 <sup>1</sup>/<sub>2</sub>
+                            </div>
+                            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                                <span class="font-bold text-blue-600">5. C</span> — 3 × <sup>3</sup>/<sub>2</sub> = <sup>9</sup>/<sub>2</sub> = 4 <sup>1</sup>/<sub>2</sub>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="font-bold text-emerald-900 border-l-4 border-emerald-600 pl-3 mb-3 text-sm">B. ISIAN SINGKAT (Skor 2 per nomor)</h3>
+                        <div class="space-y-2 text-xs">
+                            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                                <span class="font-bold text-emerald-600">6. Jawaban: <sup>2</sup>/<sub>3</sub></span><br>
+                                <span class="text-slate-500">Langkah: (5 × 12) / (6 × 15) = 60 / 90 = 2 / 3.</span>
+                            </div>
+                            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                                <span class="font-bold text-emerald-600">7. Jawaban: 16 orang</span><br>
+                                <span class="text-slate-500">Langkah: 40 × (2 / 5) = (40 × 2) / 5 = 80 / 5 = 16.</span>
+                            </div>
+                            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                                <span class="font-bold text-emerald-600">8. Jawaban: <sup>1</sup>/<sub>7</sub></span><br>
+                                <span class="text-slate-500">Langkah: (1 × 2 × 6) / (4 × 3 × 7) = 12 / 84 = 1 / 7.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="font-bold text-amber-900 border-l-4 border-amber-600 pl-3 mb-3 text-sm">C. URAIAN / SOAL CERITA (Skor maks 3 per nomor)</h3>
+                        <div class="space-y-3 text-xs">
+                            <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                                <p class="font-bold text-amber-700">9. Penyelesaian Luas Tanah Tomat Pak Budi:</p>
+                                <p class="mt-1"><strong>Diketahui:</strong> Luas tanah = 2 <sup>1</sup>/<sub>2</sub> ha, ditanami tomat = <sup>1</sup>/<sub>5</sub> bagian.</p>
+                                <p><strong>Ditanya:</strong> Luas tanah yang ditanami tomat?</p>
+                                <p><strong>Penyelesaian:</strong> 2 <sup>1</sup>/<sub>2</sub> × <sup>1</sup>/<sub>5</sub> = <sup>5</sup>/<sub>2</sub> × <sup>1</sup>/<sub>5</sub> = <sup>5</sup>/<sub>10</sub> = <sup>1</sup>/<sub>2</sub> hektar.</p>
+                                <p class="mt-1 text-slate-500"><strong>Rubrik Penskoran:</strong> Diketahui/Ditanya tepat (1), Langkah perkalian benar (1), Hasil akhir & satuan tepat (1).</p>
+                            </div>
+
+                            <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                                <p class="font-bold text-amber-700">10. Penyelesaian Kebutuhan Tepung Siti:</p>
+                                <p class="mt-1"><strong>Diketahui:</strong> 1 loyang butuh 1 <sup>3</sup>/<sub>4</sub> kg tepung, Siti membuat 4 loyang.</p>
+                                <p><strong>Ditanya:</strong> Total tepung terigu yang dibutuhkan?</p>
+                                <p><strong>Penyelesaian:</strong> 4 × 1 <sup>3</sup>/<sub>4</sub> = 4 × <sup>7</sup>/<sub>4</sub> = <sup>28</sup>/<sub>4</sub> = 7 kg.</p>
+                                <p class="mt-1 text-slate-500"><strong>Rubrik Penskoran:</strong> Diketahui/Ditanya tepat (1), Langkah perkalian benar (1), Hasil akhir & satuan tepat (1).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 bg-blue-50 border border-blue-200 rounded-xl text-xs text-blue-900">
+                        <p class="font-bold">Rumus Perhitungan Nilai Akhir:</p>
+                        <p class="text-sm font-semibold mt-1">Nilai Akhir = (Total Skor Perolehan / 17) × 100</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-6 border-t border-slate-800 no-print mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center text-xs space-y-2">
+            <p>© 2026 Asesmen Matematika SD - Kurikulum Merdeka. Modul Perkalian Pecahan Kelas 6.</p>
+            <p class="text-slate-500">Dirancang untuk memfasilitasi pembelajaran interaktif, asesmen diferensiasi, dan analisis ketercapaian kompetensi.</p>
+        </div>
+    </footer>
+
+    <script>
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('print-active');
+            });
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-white/20', 'text-white');
+                btn.classList.add('text-blue-100');
+            });
+
+            const activeTab = document.getElementById('tab-' + tabId);
+            if (activeTab) {
+                activeTab.classList.remove('hidden');
+                activeTab.classList.add('print-active');
+            }
+            const activeBtn = document.getElementById('nav-' + tabId);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-white/20', 'text-white');
+                activeBtn.classList.remove('text-blue-100');
+            }
+        }
+
+        function printTab(tabId) {
+            switchTab(tabId);
+            setTimeout(function() {
+                window.print();
+            }, 150);
+        }
+
+        const answerKey = {
+            q1: 'D',
+            q2: 'A',
+            q3: 'B',
+            q4: 'C',
+            q5: 'C',
+            q6: ['2/3', '0.67'],
+            q7: ['16'],
+            q8: ['1/7']
+        };
+
+        function calculateScore() {
+            let score = 0;
+            const totalMax = 17;
+
+            for (let i = 1; i <= 5; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                const qItem = document.querySelector(`.q-item[data-q="${i}"]`);
+                const fb = qItem.querySelector('.feedback');
+                fb.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-rose-100', 'text-rose-800');
+
+                if (selected && selected.value === answerKey[`q${i}`]) {
+                    score += 1;
+                    fb.classList.add('bg-emerald-100', 'text-emerald-800');
+                    fb.innerHTML = `<strong>Benar!</strong> Jawaban Anda tepat. (Skor +1)`;
+                } else {
+                    fb.classList.add('bg-rose-100', 'text-rose-800');
+                    fb.innerHTML = `<strong>Belum Tepat.</strong> Jawaban yang benar adalah ${answerKey[`q${i}`]}. (Skor 0)`;
+                }
+            }
+
+            const isian = [
+                { id: 'q6', key: answerKey.q6, pts: 2 },
+                { id: 'q7', key: answerKey.q7, pts: 2 },
+                { id: 'q8', key: answerKey.q8, pts: 2 }
+            ];
+
+            isian.forEach((item, idx) => {
+                const num = idx + 6;
+                const val = document.getElementById(`${item.id}-ans`).value.trim().toLowerCase();
+                const qItem = document.querySelector(`.q-item[data-q="${num}"]`);
+                const fb = qItem.querySelector('.feedback');
+                fb.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-rose-100', 'text-rose-800');
+
+                if (item.key.includes(val)) {
+                    score += item.pts;
+                    fb.classList.add('bg-emerald-100', 'text-emerald-800');
+                    fb.innerHTML = `<strong>Benar!</strong> Jawaban tepat. (Skor +${item.pts})`;
+                } else {
+                    fb.classList.add('bg-rose-100', 'text-rose-800');
+                    fb.innerHTML = `<strong>Belum Tepat.</strong> Jawaban yang diharapkan: ${item.key[0]}. (Skor 0)`;
+                }
+            });
+
+            const q9Val = document.getElementById('q9-ans').value.trim();
+            const q10Val = document.getElementById('q10-ans').value.trim();
+
+            const fb9 = document.querySelector('.q-item[data-q="9"] .feedback');
+            fb9.classList.remove('hidden', 'bg-blue-50', 'text-blue-900');
+            fb9.classList.add('bg-blue-50', 'text-blue-900');
+            if(q9Val.length > 10) {
+                score += 3;
+                fb9.innerHTML = `<strong>Jawaban Terisi.</strong> Skor mandiri maksimal disimulasikan (+3 poin). Periksa kunci jawaban untuk langkah detail.`;
+            } else {
+                fb9.innerHTML = `<strong>Catatan:</strong> Tuliskan pembahasan selengkapnya untuk mendapatkan skor penuh 3 poin.`;
+            }
+
+            const fb10 = document.querySelector('.q-item[data-q="10"] .feedback');
+            fb10.classList.remove('hidden', 'bg-blue-50', 'text-blue-900');
+            fb10.classList.add('bg-blue-50', 'text-blue-900');
+            if(q10Val.length > 10) {
+                score += 3;
+                fb10.innerHTML = `<strong>Jawaban Terisi.</strong> Skor mandiri maksimal disimulasikan (+3 poin). Periksa kunci jawaban untuk langkah detail.`;
+            } else {
+                fb10.innerHTML = `<strong>Catatan:</strong> Tuliskan pembahasan selengkapnya untuk mendapatkan skor penuh 3 poin.`;
+            }
+
+            const finalVal = Math.round((score / totalMax) * 100);
+            document.getElementById('score-details').innerText = `Skor Perolehan: ${score} dari ${totalMax} poin`;
+            document.getElementById('score-final').innerText = finalVal;
+            document.getElementById('score-banner').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetQuiz() {
+            document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+            document.querySelectorAll('input[type="text"], input[type="number"], textarea').forEach(i => i.value = '');
+            document.querySelectorAll('.feedback').forEach(f => f.classList.add('hidden'));
+            document.getElementById('score-banner').classList.add('hidden');
+        }
+
+        function initCharts() {
+            const ctx1 = document.getElementById('chartTypeDist').getContext('2d');
+            new Chart(ctx1, {
+                type: 'doughnut',
+                data: {
+                    labels: [
+                        ['Pilihan Ganda', '(5 Soal)'],
+                        ['Isian Singkat', '(3 Soal)'],
+                        ['Soal Uraian', '(2 Soal)']
+                    ],
+                    datasets: [{
+                        data: [5, 3, 2],
+                        backgroundColor: ['#2563eb', '#10b981', '#f59e0b']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' },
+                        tooltip: {
+                            callbacks: {
+                                title: function(tooltipItems) {
+                                    const item = tooltipItems[0];
+                                    let label = item.chart.data.labels[item.dataIndex];
+                                    if (Array.isArray(label)) {
+                                        return label.join(' ');
+                                    } else {
+                                        return label;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            const ctx2 = document.getElementById('chartScoreWeight').getContext('2d');
+            new Chart(ctx2, {
+                type: 'bar',
+                data: {
+                    labels: [
+                        ['Pilihan Ganda', '(Skor: 5)'],
+                        ['Isian Singkat', '(Skor: 6)'],
+                        ['Soal Uraian', '(Skor: 6)']
+                    ],
+                    datasets: [{
+                        label: 'Total Poin',
+                        data: [5, 6, 6],
+                        backgroundColor: ['#3b82f6', '#34d399', '#fbbf24'],
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: { y: { beginAtZero: true, max: 8 } },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                title: function(tooltipItems) {
+                                    const item = tooltipItems[0];
+                                    let label = item.chart.data.labels[item.dataIndex];
+                                    if (Array.isArray(label)) {
+                                        return label.join(' ');
+                                    } else {
+                                        return label;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            const ctx3 = document.getElementById('chartDomainSkill').getContext('2d');
+            new Chart(ctx3, {
+                type: 'bar',
+                data: {
+                    labels: [
+                        ['Bulat x Pecahan'],
+                        ['Pecahan x Pecahan'],
+                        ['Pecahan Campuran'],
+                        ['Aplikasi Cerita']
+                    ],
+                    datasets: [{
+                        label: 'Jumlah Soal',
+                        data: [2, 3, 2, 3],
+                        backgroundColor: '#6366f1',
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: { x: { beginAtZero: true, stepSize: 1 } },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                title: function(tooltipItems) {
+                                    const item = tooltipItems[0];
+                                    let label = item.chart.data.labels[item.dataIndex];
+                                    if (Array.isArray(label)) {
+                                        return label.join(' ');
+                                    } else {
+                                        return label;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateVisualizer() {
+            const num1 = parseInt(document.getElementById('v-num1').value) || 1;
+            const den1 = parseInt(document.getElementById('v-den1').value) || 2;
+            const num2 = parseInt(document.getElementById('v-num2').value) || 1;
+            const den2 = parseInt(document.getElementById('v-den2').value) || 2;
+
+            document.getElementById('v1-val').innerText = `${num1}/${den1}`;
+            document.getElementById('v2-val').innerText = `${num2}/${den2}`;
+
+            const canvas = document.getElementById('fracCanvas');
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            const padding = 20;
+            const w = canvas.width - padding * 2;
+            const h = canvas.height - padding * 2;
+
+            ctx.strokeStyle = '#334155';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(padding, padding, w, h);
+
+            const cellH = h / den1;
+            ctx.fillStyle = 'rgba(37, 99, 235, 0.25)';
+            for (let i = 0; i < num1; i++) {
+                ctx.fillRect(padding, padding + i * cellH, w, cellH);
+            }
+
+            const cellW = w / den2;
+            ctx.fillStyle = 'rgba(16, 185, 129, 0.25)';
+            for (let j = 0; j < num2; j++) {
+                ctx.fillRect(padding + j * cellW, padding, cellW, h);
+            }
+
+            for (let i = 1; i < den1; i++) {
+                ctx.beginPath();
+                ctx.moveTo(padding, padding + i * cellH);
+                ctx.lineTo(padding + w, padding + i * cellH);
+                ctx.strokeStyle = '#94a3b8';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+            }
+
+            for (let j = 1; j < den2; j++) {
+                ctx.beginPath();
+                ctx.moveTo(padding + j * cellW, padding);
+                ctx.lineTo(padding + j * cellW, padding + h);
+                ctx.strokeStyle = '#94a3b8';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+            }
+
+            const overlapNumerator = num1 * num2;
+            const totalDenominator = den1 * den2;
+
+            function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+            const div = gcd(overlapNumerator, totalDenominator);
+            const simNum = overlapNumerator / div;
+            const simDen = totalDenominator / div;
+
+            let resultStr = `Kotak terarsir ganda: <span class="text-indigo-600 font-bold">${overlapNumerator}</span> dari <span class="text-slate-600 font-bold">${totalDenominator}</span> bagian = <span class="text-emerald-600 font-bold">${overlapNumerator}/${totalDenominator}</span>`;
+            if (div > 1) {
+                resultStr += ` (disederhanakan: <span class="text-blue-600 font-bold">${simNum}/${simDen}</span>)`;
+            }
+
+            document.getElementById('visual-result').innerHTML = resultStr;
+        }
+
+        window.onload = function() {
+            initCharts();
+            updateVisualizer();
+            document.getElementById('tab-dashboard').classList.add('print-active');
+        };
+    </script>
+</body>
+</html>
